@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker BD — খরচের হিসাব</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>💰 Expense Tracker BD</h1>
+    <p>আপনার প্রতিদিনের আয়-ব্যয়ের হিসাব — track income &amp; expenses in BDT (৳)</p>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <div class="card balance">
+        <span>মোট ব্যালান্স · Balance</span>
+        <strong id="balance">৳0</strong>
+      </div>
+      <div class="card income">
+        <span>আয় · Income</span>
+        <strong id="totalIncome">৳0</strong>
+      </div>
+      <div class="card expense">
+        <span>ব্যয় · Expense</span>
+        <strong id="totalExpense">৳0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>নতুন হিসাব যোগ করুন · Add Transaction</h2>
+      <form id="txForm">
+        <div class="row">
+          <label>বিবরণ · Title
+            <input id="title" type="text" placeholder="যেমন: বাজার, বেতন, রিকশা ভাড়া" required />
+          </label>
+          <label>পরিমাণ (৳) · Amount
+            <input id="amount" type="number" min="1" step="any" placeholder="500" required />
+          </label>
+        </div>
+        <div class="row">
+          <label>ধরন · Type
+            <select id="type">
+              <option value="expense">ব্যয় · Expense</option>
+              <option value="income">আয় · Income</option>
+            </select>
+          </label>
+          <label>ক্যাটাগরি · Category
+            <select id="category"></select>
+          </label>
+          <label>তারিখ · Date
+            <input id="date" type="date" required />
+          </label>
+        </div>
+        <button type="submit">যোগ করুন · Add</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>মাসিক ব্যয় · Monthly Expenses</h2>
+      <div id="chart" class="chart" aria-label="Monthly expense chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="list-head">
+        <h2>সব হিসাব · Transactions</h2>
+        <select id="filter">
+          <option value="all">সব · All</option>
+          <option value="income">আয় · Income</option>
+          <option value="expense">ব্যয় · Expense</option>
+        </select>
+      </div>
+      <ul id="txList" class="tx-list"></ul>
+      <p id="empty" class="empty">এখনো কোনো হিসাব নেই। উপরে প্রথম হিসাবটি যোগ করুন।</p>
+    </section>
+  </main>
+
+  <footer>Built by Md Rabbi Rayhan · Data is saved in your browser (localStorage)</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
